@@ -1,0 +1,95 @@
+name: Research agent
+
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: research-agent
+  cancel-in-progress: false
+
+jobs:
+  research:
+    # Only the repo owner can start research; everyone else is ignored.
+    if: github.event_name == 'issues' && github.event.issue.user.login == 'PRIYANKA-SELVAM'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      published: ${{ steps.run.outputs.published }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run tests
+        run: python -m unittest
+      # The agent step never sees the GitHub token. Issue text goes in through env
+      # variables (never interpolated into the shell) and only the Gemini key is secret.
+      - name: Research the question
+        id: run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python agent.py
+          if [ -f out/published ]; then echo "published=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Reply on the issue
+        if: always() && hashFiles('out/comment.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file out/comment.md
+      - name: Save the report page
+        if: steps.run.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add -- site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish report for issue #${ISSUE_NUMBER}"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3; do
+            git push origin "HEAD:refs/heads/${BRANCH}" && exit 0
+            git pull --rebase origin "${BRANCH}"
+          done
+          exit 1
+
+  deploy:
+    needs: research
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.research.outputs.published == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Publish to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
