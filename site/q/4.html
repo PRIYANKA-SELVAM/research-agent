@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What is Retrieval-Augmented Generation (RAG) and when should I use it?</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<p class="eyebrow"><a href="../index.html">← All questions</a></p>
+<h1>What is Retrieval-Augmented Generation (RAG) and when should I use it?</h1>
+<p class="meta"><span class="badge answered">Answered</span>
+<span>Dec 28, 2026</span><span>1 research step</span><span><a href="https://github.com/PRIYANKA-SELVAM/research-agent/issues/4">Issue #4</a></span></p>
+</div></header>
+<main>
+<section class="card answer"><h2>Answer</h2><p><strong>Retrieval-Augmented Generation (RAG)</strong> is a technique used to improve the accuracy and relevance of Large Language Models (LLMs) by providing them with access to external, up-to-date data <a class="cite" href="#src-1">1</a><a class="cite" href="#src-2">2</a>.</p>
+<p>Instead of relying solely on the model&#x27;s static internal training data—which has a fixed &quot;knowledge cutoff&quot;—RAG systems first search an external database or document collection for information relevant to a user&#x27;s query <a class="cite" href="#src-2">2</a><a class="cite" href="#src-3">3</a>. This retrieved context is then fed into the LLM along with the original query, allowing the model to generate a response grounded in specific, verifiable facts <a class="cite" href="#src-1">1</a><a class="cite" href="#src-2">2</a>.</p>
+<h3>When should you use RAG?</h3>
+<p>You should consider implementing RAG in your application when:</p>
+<ul><li><strong>You need current information:</strong> Your application requires data that was created after the LLM’s training finished (e.g., real-time news, market trends, or internal company documentation) <a class="cite" href="#src-1">1</a><a class="cite" href="#src-3">3</a>.</li><li><strong>You need domain-specific expertise:</strong> You are working with specialized data that was not part of the model&#x27;s general training, such as private medical records, legal archives, or proprietary technical manuals.</li><li><strong>Accuracy and trust are critical:</strong> RAG helps reduce &quot;hallucinations&quot; (instances where an LLM makes up facts) by forcing the model to base its answers on provided source documents <a class="cite" href="#src-2">2</a><a class="cite" href="#src-4">4</a>.</li><li><strong>You need transparent citations:</strong> Because RAG draws from specific documents, it is easier to implement features that show users exactly which sources were used to generate a specific answer.</li></ul>
+<p>In short, RAG is ideal for any scenario where an LLM&#x27;s general knowledge is insufficient, outdated, or potentially unreliable without the support of your own curated data <a class="cite" href="#src-1">1</a>.</p></section>
+<section class="card"><h2>Sources</h2><ol class="sources"><li id="src-1"><span class="num">1</span><div><a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank" rel="noopener noreferrer">Retrieval-augmented generation</a><span class="host">en.wikipedia.org</span></div></li><li id="src-2"><span class="num">2</span><div><a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank" rel="noopener noreferrer">Large language model</a><span class="host">en.wikipedia.org</span></div></li><li id="src-3"><span class="num">3</span><div><a href="https://en.wikipedia.org/wiki/Knowledge_cutoff" target="_blank" rel="noopener noreferrer">Knowledge cutoff</a><span class="host">en.wikipedia.org</span></div></li><li id="src-4"><span class="num">4</span><div><a href="https://en.wikipedia.org/wiki/Prompt_engineering" target="_blank" rel="noopener noreferrer">Prompt engineering</a><span class="host">en.wikipedia.org</span></div></li></ol></section>
+<details class="card trail-box"><summary>🔍 How I researched this <span class="count">1 step</span></summary>
+<p class="muted">At each step the AI chose a tool and its input by itself, then read the result before deciding what to do next.</p>
+<ol class="trail"><li class="step"><span class="num">1</span><div><span class="tool wiki">Wikipedia</span> <span class="input">Retrieval-augmented generation</span><p class="note">5 results</p></div></li></ol></details>
+</main>
+<footer>Made by the research agent: ask in an issue, the AI picks its own tools, you see every step.</footer>
+</body>
+</html>

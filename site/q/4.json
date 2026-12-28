@@ -1,0 +1,72 @@
+{
+  "question": "What is Retrieval-Augmented Generation (RAG) and when should I use it?",
+  "answer": "**Retrieval-Augmented Generation (RAG)** is a technique used to improve the accuracy and relevance of Large Language Models (LLMs) by providing them with access to external, up-to-date data [1][2].\n\nInstead of relying solely on the model's static internal training data—which has a fixed \"knowledge cutoff\"—RAG systems first search an external database or document collection for information relevant to a user's query [2][3]. This retrieved context is then fed into the LLM along with the original query, allowing the model to generate a response grounded in specific, verifiable facts [1][2].\n\n### When should you use RAG?\n\nYou should consider implementing RAG in your application when:\n\n*   **You need current information:** Your application requires data that was created after the LLM’s training finished (e.g., real-time news, market trends, or internal company documentation) [1][3].\n*   **You need domain-specific expertise:** You are working with specialized data that was not part of the model's general training, such as private medical records, legal archives, or proprietary technical manuals.\n*   **Accuracy and trust are critical:** RAG helps reduce \"hallucinations\" (instances where an LLM makes up facts) by forcing the model to base its answers on provided source documents [2][4].\n*   **You need transparent citations:** Because RAG draws from specific documents, it is easier to implement features that show users exactly which sources were used to generate a specific answer.\n\nIn short, RAG is ideal for any scenario where an LLM's general knowledge is insufficient, outdated, or potentially unreliable without the support of your own curated data [1].",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Retrieval-augmented generation",
+      "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+    },
+    {
+      "n": 2,
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    },
+    {
+      "n": 3,
+      "title": "Knowledge cutoff",
+      "url": "https://en.wikipedia.org/wiki/Knowledge_cutoff"
+    },
+    {
+      "n": 4,
+      "title": "Prompt engineering",
+      "url": "https://en.wikipedia.org/wiki/Prompt_engineering"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "Retrieval-augmented generation",
+      "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+    },
+    {
+      "n": 2,
+      "title": "Vector database",
+      "url": "https://en.wikipedia.org/wiki/Vector_database"
+    },
+    {
+      "n": 3,
+      "title": "Prompt engineering",
+      "url": "https://en.wikipedia.org/wiki/Prompt_engineering"
+    },
+    {
+      "n": 4,
+      "title": "Knowledge cutoff",
+      "url": "https://en.wikipedia.org/wiki/Knowledge_cutoff"
+    },
+    {
+      "n": 5,
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "Retrieval-augmented generation",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 1,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "",
+  "number": 4,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/4",
+  "created": "2026-12-28T03:48:50"
+}
