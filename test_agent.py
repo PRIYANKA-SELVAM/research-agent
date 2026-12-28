@@ -151,6 +151,21 @@ class IssueTests(unittest.TestCase):
         self.assertIn("incomplete", (tmp / "out" / "comment.md").read_text())
 
 
+class ParallelTests(unittest.TestCase):
+    def test_rebuild_index_lists_every_saved_report(self):
+        site = Path(tempfile.mkdtemp()) / "site"
+        for number in (3, 4, 6):
+            agent.publish({"number": number, "question": f"Question {number}", "answer": "A", "status": "answered",
+                           "steps": 1, "created": "2026-12-27T00:00:00", "sources": [], "consulted": [],
+                           "trail": [], "error": ""}, site)
+        (site / "index.html").write_text("stale")
+        agent.rebuild_index(site)
+        index = (site / "index.html").read_text()
+        for number in (3, 4, 6):
+            self.assertIn(f"q/{number}.html", index)
+        self.assertLess(index.index("q/6.html"), index.index("q/3.html"))
+
+
 class SafetyTests(unittest.TestCase):
     def test_read_page_refuses_private_and_non_http_urls(self):
         for url in ("http://127.0.0.1/", "http://169.254.169.254/latest/meta-data", "file:///etc/passwd", "http://localhost:8080/"):

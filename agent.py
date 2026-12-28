@@ -314,7 +314,7 @@ def call_gemini(api_key, contents, *, use_tools=True):
         payload["toolConfig"] = {"functionCallingConfig": {"mode": "AUTO"}}
     body = json.dumps(payload).encode()
     result = None
-    for attempt in range(3):
+    for attempt in range(5):
         request = Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
             data=body,
@@ -326,8 +326,8 @@ def call_gemini(api_key, contents, *, use_tools=True):
                 result = json.load(response)
             break
         except HTTPError as error:
-            if error.code in (429, 500, 503) and attempt < 2:
-                time.sleep(8 * (attempt + 1))
+            if error.code in (429, 500, 503) and attempt < 4:
+                time.sleep(10 * (attempt + 1))
                 continue
             detail = ""
             try:
@@ -337,7 +337,7 @@ def call_gemini(api_key, contents, *, use_tools=True):
                 pass
             raise ModelError(f"Gemini returned HTTP {error.code}{detail}".replace(api_key, "***")) from None
         except (HTTPException, OSError):
-            if attempt < 2:
+            if attempt < 4:
                 time.sleep(3)
                 continue
             raise ModelError("The Gemini request failed or timed out") from None
@@ -775,9 +775,21 @@ def process_issue(number, author, title, body, repo, api_key, *, out=OUT, site=S
     return record["status"]
 
 
+def rebuild_index(site=SITE):
+    """Regenerate the index from the saved records (used after merging parallel runs)."""
+    site.mkdir(parents=True, exist_ok=True)
+    stylesheet = Path(__file__).with_name("styles.css")
+    if stylesheet.exists():
+        (site / "styles.css").write_text(stylesheet.read_text(encoding="utf-8"), encoding="utf-8")
+    (site / "index.html").write_text(index_page(load_records(site)), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Research the question in a GitHub issue.")
-    parser.parse_args()
+    parser.add_argument("--rebuild-index", action="store_true", help="only regenerate site/index.html")
+    if parser.parse_args().rebuild_index:
+        rebuild_index()
+        return
     env = os.environ
     process_issue(
         env["ISSUE_NUMBER"], env.get("ISSUE_AUTHOR", ""), env.get("ISSUE_TITLE", ""), env.get("ISSUE_BODY", ""),

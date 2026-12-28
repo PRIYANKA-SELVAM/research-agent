@@ -7,16 +7,16 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: research-agent
-  cancel-in-progress: false
-
 jobs:
   research:
     # Only the repo owner can start research; everyone else is ignored.
     if: github.event_name == 'issues' && github.event.issue.user.login == 'PRIYANKA-SELVAM'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # One group per issue: runs for different issues never queue behind (or cancel) each other.
+    concurrency:
+      group: research-issue-${{ github.event.issue.number }}
+      cancel-in-progress: false
     permissions:
       contents: write
       issues: write
@@ -63,9 +63,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish report for issue #${ISSUE_NUMBER}"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          for attempt in 1 2 3; do
+          # Parallel runs can push first. Each run only owns site/q/<number>.*, so on a
+          # rejected push: start from the latest main, re-add our files, rebuild the index.
+          for attempt in 1 2 3 4 5 6; do
             git push origin "HEAD:refs/heads/${BRANCH}" && exit 0
-            git pull --rebase origin "${BRANCH}"
+            git fetch -q origin "${BRANCH}"
+            mkdir -p "$RUNNER_TEMP/mine" && cp site/q/"${ISSUE_NUMBER}".* "$RUNNER_TEMP/mine/"
+            git reset -q --hard "origin/${BRANCH}"
+            cp "$RUNNER_TEMP"/mine/* site/q/
+            python agent.py --rebuild-index
+            git add -- site
+            git commit -q -m "Publish report for issue #${ISSUE_NUMBER}"
+            sleep $((RANDOM % 5 + 1))
           done
           exit 1
 
@@ -74,6 +83,11 @@ jobs:
     if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.research.outputs.published == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Each deploy publishes the latest main, so a deploy replaced while queued is
+    # covered by the newer one that replaces it.
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
