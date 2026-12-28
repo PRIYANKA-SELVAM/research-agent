@@ -1,0 +1,103 @@
+{
+  "question": "What is the difference between an AI agent and a chatbot?",
+  "answer": "The primary difference between a chatbot and an AI agent lies in **autonomy** and **decision-making** [1].\n\n*   **Chatbot:** A chatbot is designed primarily for interaction. It responds to user input, typically focusing on providing information or maintaining a conversation [2][1]. In a chatbot, the user directs each exchange, and the chatbot follows the user's lead to generate text or answers [1].\n*   **AI Agent:** An AI agent is designed for task execution. It has the autonomy to choose its own actions to achieve a goal [1]. An agent observes its environment, evaluates the state, and decides which steps (or tools) to use to move toward a specific outcome [1]. While a chatbot focuses on *what to say*, an agent focuses on *what to do* [1].\n\n### Key Distinctions\n\n| Feature | Chatbot | AI Agent |\n| :--- | :--- | :--- |\n| **Primary Goal** | Communication/Information retrieval | Task execution/Problem-solving |\n| **Control** | User directs every step | Agent chooses steps based on its goal |\n| **Capabilities** | Typically text/voice output | Can use external tools (e.g., browsing, file editing, API calls) |\n| **Interaction** | Reactive (responds to prompts) | Proactive (works through workflows) |\n\n**In practice:**\nA chatbot acts like an assistant that answers questions when asked. An AI agent acts like a worker that can take a task (e.g., \"audit these websites\"), determine the necessary steps to complete it, execute those steps using external tools, and handle errors along the way [1]. \n\nCrucially, both systems can share the same user interface, but the underlying logic differs. An AI agent requires careful design regarding tool permissions, safety boundaries, and clear \"stop\" conditions to ensure it does not take unauthorized or unexpected actions [1].",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Show HN: From Chatbots to AI Agents: The Quiet Revolution",
+      "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution"
+    },
+    {
+      "n": 2,
+      "title": "Human–AI interaction",
+      "url": "https://en.wikipedia.org/wiki/Human%E2%80%93AI_interaction"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "Web browser",
+      "url": "https://en.wikipedia.org/wiki/Web_browser"
+    },
+    {
+      "n": 2,
+      "title": "Generative AI",
+      "url": "https://en.wikipedia.org/wiki/Generative_AI"
+    },
+    {
+      "n": 3,
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    },
+    {
+      "n": 4,
+      "title": "History of artificial intelligence",
+      "url": "https://en.wikipedia.org/wiki/History_of_artificial_intelligence"
+    },
+    {
+      "n": 5,
+      "title": "Human–AI interaction",
+      "url": "https://en.wikipedia.org/wiki/Human%E2%80%93AI_interaction"
+    },
+    {
+      "n": 6,
+      "title": "An OpenClaw agent that blogs 24/7 and builds its own host",
+      "url": "https://news.ycombinator.com/item?id=47214461"
+    },
+    {
+      "n": 7,
+      "title": "Show HN: Remy – an AI agent that finds the best clips from the world's videos",
+      "url": "https://www.getremy.app/"
+    },
+    {
+      "n": 8,
+      "title": "Show HN: From Chatbots to AI Agents: The Quiet Revolution",
+      "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution"
+    },
+    {
+      "n": 9,
+      "title": "Show HN: I built Knemora – An Open-source AI Second brain",
+      "url": "https://github.com/federicolaterra/knemora"
+    },
+    {
+      "n": 10,
+      "title": "Show HN: Got tired of looking for sales chatbot, so built my own",
+      "url": "https://www.hachlyai.com"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "AI agent vs chatbot difference",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    },
+    {
+      "step": 2,
+      "tool": "hackernews_search",
+      "input": "difference between AI agent and chatbot",
+      "note": "5 stories",
+      "ok": true,
+      "thought": ""
+    },
+    {
+      "step": 3,
+      "tool": "read_page",
+      "input": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+      "note": "read 6,000 characters",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 3,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "",
+  "number": 3,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/3",
+  "created": "2026-12-28T03:42:18"
+}
