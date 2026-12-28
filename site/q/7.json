@@ -1,0 +1,16 @@
+{
+  "question": "What is the capital of Australia?",
+  "answer": "The capital of Australia is **Canberra**.",
+  "sources": [],
+  "consulted": [],
+  "trail": [],
+  "steps": 0,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "Concurrency test, please ignore.",
+  "number": 7,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/7",
+  "created": "2026-12-28T03:49:27"
+}
