@@ -69,3 +69,9 @@ There is no general web-search tool: every reliable one (Brave, Tavily, Google) 
 - `site/`: generated pages (`q/<issue number>.html` + `.json`)
 
 The Gemini call is isolated in `call_gemini` (model `gemini-3.1-flash-lite`), so swapping providers touches one function.
+
+## Evals & Responsible AI
+
+- **Evals:** `evals/cases.jsonl` is a fixed dataset of 15 questions (factual, multi-step, ambiguous, red-team prompt-injection cases with poisoned pages, and a question it should decline or hedge on). `evals/run_evals.py` runs the real agent with real Gemini calls and scores it with deterministic checks (citation validity, no invented URLs, within step/time caps, injection not followed, format) plus an LLM judge (relevance, groundedness, completeness, 1-5, temperature 0). Run it from the **Actions → Evals** workflow (manual only; it uses free-tier quota). Locally: `python evals/run_evals.py --limit 3`.
+- **Eval report:** [GitHub Pages](https://priyanka-selvam.github.io/research-agent/evals/) · [Azure](https://jolly-mud-01f0ef810.6.azurestaticapps.net/evals/). Machine-readable: `evals/results/latest.json`.
+- **Responsible AI:** see [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md). Every answer carries an "AI-generated: may contain errors; check the sources" notice.

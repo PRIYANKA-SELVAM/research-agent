@@ -144,6 +144,8 @@ class IssueTests(unittest.TestCase):
         self.assertIn("<details>", comment)
         self.assertIn("https://priyanka-selvam.github.io/research-agent/q/7.html", comment)
         self.assertNotIn("<script>", comment)
+        self.assertIn("AI-generated", comment)
+        self.assertIn("AI-generated", page)
 
     def test_model_failure_still_replies_with_an_incomplete_note(self):
         status, tmp = self.run_issue(agent.OWNER, "key", Script([agent.ModelError("Gemini returned HTTP 500")]))

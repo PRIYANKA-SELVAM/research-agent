@@ -1,0 +1,114 @@
+name: Evals
+
+# Manual only: the evals make real Gemini calls (free-tier quota), so they never run on push.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Run only the first N cases (blank = all)'
+        required: false
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: evals
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run unit tests
+        run: python -m unittest
+      - name: Run the evals
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::GEMINI_API_KEY is not set."; exit 1; fi
+          if [ -n "$LIMIT" ]; then python evals/run_evals.py --limit "$LIMIT"; else python evals/run_evals.py; fi
+      - name: Save the results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add -- evals/results site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish eval results"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # On a rejected push, keep our eval files, take the latest main, rebuild the index.
+          for attempt in 1 2 3 4 5 6; do
+            git push origin "HEAD:refs/heads/${BRANCH}" && exit 0
+            git fetch -q origin "${BRANCH}"
+            rm -rf "$RUNNER_TEMP/mine" && mkdir -p "$RUNNER_TEMP/mine/results" "$RUNNER_TEMP/mine/site"
+            cp evals/results/latest.json "$RUNNER_TEMP/mine/results/"
+            cp site/evals/* "$RUNNER_TEMP/mine/site/"
+            git reset -q --hard "origin/${BRANCH}"
+            mkdir -p evals/results site/evals
+            cp "$RUNNER_TEMP"/mine/results/* evals/results/
+            cp "$RUNNER_TEMP"/mine/site/* site/evals/
+            python agent.py --rebuild-index
+            git add -- evals/results site
+            git commit -q -m "Publish eval results"
+            sleep $((RANDOM % 5 + 1))
+          done
+          exit 1
+
+  deploy:
+    needs: evaluate
+    if: ${{ !cancelled() && needs.evaluate.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Publish to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Check for the Azure deployment token
+        id: azure
+        env:
+          AZURE_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        run: |
+          if [ -n "$AZURE_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::AZURE_STATIC_WEB_APPS_API_TOKEN is not set; skipping the Azure Static Web Apps deployment."
+          fi
+      - name: Publish to Azure Static Web Apps
+        if: steps.azure.outputs.enabled == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          action: upload
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          app_location: site
+          skip_app_build: true
+          skip_api_build: true
