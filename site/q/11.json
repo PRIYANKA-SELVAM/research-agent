@@ -1,0 +1,67 @@
+{
+  "question": "What is the capital of Australia?",
+  "answer": "The capital of Australia is **Canberra** [1][2]. It is located within the Australian Capital Territory [3].",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Canberra",
+      "url": "https://en.wikipedia.org/wiki/Canberra"
+    },
+    {
+      "n": 2,
+      "title": "List of Australian capital cities",
+      "url": "https://en.wikipedia.org/wiki/List_of_Australian_capital_cities"
+    },
+    {
+      "n": 3,
+      "title": "Australian Capital Territory",
+      "url": "https://en.wikipedia.org/wiki/Australian_Capital_Territory"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "Australian Capital Territory",
+      "url": "https://en.wikipedia.org/wiki/Australian_Capital_Territory"
+    },
+    {
+      "n": 2,
+      "title": "Canberra",
+      "url": "https://en.wikipedia.org/wiki/Canberra"
+    },
+    {
+      "n": 3,
+      "title": "List of Australian capital cities",
+      "url": "https://en.wikipedia.org/wiki/List_of_Australian_capital_cities"
+    },
+    {
+      "n": 4,
+      "title": "Capital punishment in Australia",
+      "url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Australia"
+    },
+    {
+      "n": 5,
+      "title": "Chief Minister of the Australian Capital Territory",
+      "url": "https://en.wikipedia.org/wiki/Chief_Minister_of_the_Australian_Capital_Territory"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "capital of Australia",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 1,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "",
+  "number": 11,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/11",
+  "created": "2026-12-28T03:57:19"
+}
