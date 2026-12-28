@@ -1,0 +1,70 @@
+{
+  "question": "What is GitHub Actions and what are common use cases for it?",
+  "answer": "**GitHub Actions** is a continuous integration and continuous delivery (CI/CD) platform integrated directly into GitHub [1]. It enables developers to automate, customize, and execute software development workflows directly within their repositories [1].\n\nWorkflows are defined using YAML files and are triggered by specific events—such as pushing code, opening pull requests, or creating issues—or they can be set to run on a schedule or manually [1]. These workflows run on \"runners,\" which are virtual machines (hosted by GitHub or self-hosted) that execute the defined tasks [1].\n\n### Common Use Cases\nGitHub Actions is highly versatile and used for a wide range of tasks, including:\n\n*   **Continuous Integration (CI):** Automatically building and testing code whenever a developer pushes a commit or opens a pull request to ensure that new changes do not break existing functionality [1].\n*   **Continuous Delivery/Deployment (CD):** Automatically deploying applications to cloud providers, servers, or app stores once code passes tests and is merged [1].\n*   **Workflow Automation:** Managing repository-level tasks, such as automatically labeling new issues, closing stale pull requests, or sending notifications when specific events occur [1].\n*   **Tooling and Package Management:** Setting up development environments, installing dependencies, or building and publishing software packages to registries [1].\n*   **Cross-Platform Testing:** Using \"matrix\" builds to test code across different operating systems (Linux, Windows, macOS) or language versions simultaneously [1].\n\nBy using pre-built **Actions** from the GitHub Marketplace, developers can reuse complex tasks (like authenticating with cloud providers or setting up specific toolchains) without needing to write custom scripts from scratch [1].",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Understanding GitHub Actions - GitHub Docs",
+      "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "GitHub",
+      "url": "https://en.wikipedia.org/wiki/GitHub"
+    },
+    {
+      "n": 2,
+      "title": "GitHub Copilot",
+      "url": "https://en.wikipedia.org/wiki/GitHub_Copilot"
+    },
+    {
+      "n": 3,
+      "title": "Timeline of GitHub",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_GitHub"
+    },
+    {
+      "n": 4,
+      "title": "Censorship of GitHub",
+      "url": "https://en.wikipedia.org/wiki/Censorship_of_GitHub"
+    },
+    {
+      "n": 5,
+      "title": "Git",
+      "url": "https://en.wikipedia.org/wiki/Git"
+    },
+    {
+      "n": 6,
+      "title": "Understanding GitHub Actions - GitHub Docs",
+      "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "GitHub Actions",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    },
+    {
+      "step": 2,
+      "tool": "read_page",
+      "input": "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions",
+      "note": "read 6,000 characters",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 2,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "",
+  "number": 5,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/5",
+  "created": "2026-12-28T03:51:23"
+}
