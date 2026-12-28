@@ -1,0 +1,57 @@
+{
+  "question": "Who created the Python language?",
+  "answer": "The Python programming language was created by **Guido van Rossum** [1]. He began its implementation in December 1989 while working at the Centrum Wiskunde & Informatica (CWI) in the Netherlands [1].",
+  "sources": [
+    {
+      "n": 1,
+      "title": "History of Python",
+      "url": "https://en.wikipedia.org/wiki/History_of_Python"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "Python (programming language)",
+      "url": "https://en.wikipedia.org/wiki/Python_%28programming_language%29"
+    },
+    {
+      "n": 2,
+      "title": "History of Python",
+      "url": "https://en.wikipedia.org/wiki/History_of_Python"
+    },
+    {
+      "n": 3,
+      "title": "Programming language design and implementation",
+      "url": "https://en.wikipedia.org/wiki/Programming_language_design_and_implementation"
+    },
+    {
+      "n": 4,
+      "title": "Python Software Foundation",
+      "url": "https://en.wikipedia.org/wiki/Python_Software_Foundation"
+    },
+    {
+      "n": 5,
+      "title": "Monty Python",
+      "url": "https://en.wikipedia.org/wiki/Monty_Python"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "who created the Python language",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 1,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "Concurrency test, please ignore.",
+  "number": 8,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/8",
+  "created": "2026-12-28T03:49:52"
+}
