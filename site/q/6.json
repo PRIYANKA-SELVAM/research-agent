@@ -1,0 +1,85 @@
+{
+  "question": "How does a large language model generate text?",
+  "answer": "A large language model (LLM) generates text by acting as a sophisticated probability engine, primarily based on the **transformer neural network architecture** [1]. The process can be broken down into these core steps:\n\n*   **Training (Learning Patterns):** During the initial training phase, the model is fed vast amounts of text data (such as books, articles, and websites). Through a process called self-supervised learning, it identifies statistical patterns in language—learning how words, phrases, and concepts typically relate to one another [1][2][3].\n*   **Tokenization:** The model does not \"read\" text as humans do. It breaks input text into smaller units called **tokens**, which can be whole words, parts of words, or characters. These tokens are then converted into numerical representations (vectors) that the neural network can process.\n*   **Next-Token Prediction:** At its heart, an LLM is designed to calculate the probability of what comes next [4]. When you provide a prompt, the model analyzes the sequence of tokens and predicts the most likely next token based on the patterns it learned during training [5]. \n*   **Iterative Generation:** This is an autoregressive process: the model generates one token, adds it to the sequence, and then uses that updated sequence to predict the *next* token. This loop continues until the model completes its response or hits a stopping point [5].\n*   **Fine-Tuning:** Many modern models undergo additional training, such as reinforcement learning, to follow instructions, improve safety, and adopt a helpful, conversational tone [5].\n\nEssentially, the model is not \"thinking\" or \"knowing\" facts in the human sense; it is mathematically determining the most plausible continuation of the input text based on the massive dataset it was trained on [1][3].",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    },
+    {
+      "n": 2,
+      "title": "List of large language models",
+      "url": "https://en.wikipedia.org/wiki/List_of_large_language_models"
+    },
+    {
+      "n": 3,
+      "title": "Language model",
+      "url": "https://en.wikipedia.org/wiki/Language_model"
+    },
+    {
+      "n": 4,
+      "title": "Text-to-video model",
+      "url": "https://en.wikipedia.org/wiki/Text-to-video_model"
+    },
+    {
+      "n": 5,
+      "title": "Generative pre-trained transformer",
+      "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    },
+    {
+      "n": 2,
+      "title": "List of large language models",
+      "url": "https://en.wikipedia.org/wiki/List_of_large_language_models"
+    },
+    {
+      "n": 3,
+      "title": "Text-to-video model",
+      "url": "https://en.wikipedia.org/wiki/Text-to-video_model"
+    },
+    {
+      "n": 4,
+      "title": "Generative pre-trained transformer",
+      "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
+    },
+    {
+      "n": 5,
+      "title": "Language model",
+      "url": "https://en.wikipedia.org/wiki/Language_model"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "how do large language models generate text",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    },
+    {
+      "step": 2,
+      "tool": "read_page",
+      "input": "https://en.wikipedia.org/wiki/Large_language_model",
+      "note": "read 6,000 characters",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 2,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "",
+  "number": 6,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/6",
+  "created": "2026-12-28T03:45:53"
+}
