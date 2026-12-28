@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How do vector databases work?</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<p class="eyebrow"><a href="../index.html">← All questions</a></p>
+<h1>How do vector databases work?</h1>
+<p class="meta"><span class="badge answered">Answered</span>
+<span>Dec 28, 2026</span><span>1 research step</span><span><a href="https://github.com/PRIYANKA-SELVAM/research-agent/issues/2">Issue #2</a></span></p>
+</div></header>
+<main>
+<section class="card answer"><h2>Answer</h2><p>Vector databases are specialized systems designed to store, manage, and search <strong>embeddings</strong>—mathematical representations of data (like text, images, or audio) in a multi-dimensional vector space <a class="cite" href="#src-1">1</a>.</p>
+<p>Here is how they work:</p>
+<ul><li><strong>Embedding Generation:</strong> Data cannot be stored directly as vectors. First, raw data is processed through an AI model (like a Large Language Model or a CLIP model) to convert it into a vector—a long list of numbers representing the item&#x27;s semantic meaning. Items with similar meanings are positioned closer to each other in the vector space.</li><li><strong>Indexing:</strong> Because searching through millions of high-dimensional vectors one by one is computationally expensive, vector databases use specialized indexing techniques. These algorithms (such as HNSW or IVF) organize the data structure to allow for <strong>Approximate Nearest Neighbor (ANN)</strong> search. This enables the database to quickly narrow down the most relevant results without needing to scan every single vector.</li><li><strong>Similarity Search:</strong> When a user performs a query, the database converts that query into a vector using the same model as the stored data. It then calculates the &quot;distance&quot; between the query vector and the stored vectors using mathematical methods like <strong>cosine similarity</strong>, <strong>dot product</strong>, or <strong>Euclidean distance</strong> <a class="cite" href="#src-2">2</a>.</li><li><strong>Retrieval:</strong> The database returns the items whose vectors are mathematically closest to the query vector. This is often used to provide context for AI models, such as in <strong>Retrieval-Augmented Generation (RAG)</strong>, where the retrieved data helps ground the AI&#x27;s response in specific, relevant information <a class="cite" href="#src-2">2</a>.</li></ul>
+<p>Unlike traditional relational databases that search based on exact keyword matches or structured fields, vector databases focus on <strong>semantic similarity</strong>, allowing systems to find &quot;conceptually&quot; related information even if the literal words or formats differ.</p></section>
+<section class="card"><h2>Sources</h2><ol class="sources"><li id="src-1"><span class="num">1</span><div><a href="https://en.wikipedia.org/wiki/Vector_database" target="_blank" rel="noopener noreferrer">Vector database</a><span class="host">en.wikipedia.org</span></div></li><li id="src-2"><span class="num">2</span><div><a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank" rel="noopener noreferrer">Retrieval-augmented generation</a><span class="host">en.wikipedia.org</span></div></li></ol></section>
+<details class="card trail-box"><summary>🔍 How I researched this <span class="count">1 step</span></summary>
+<p class="muted">At each step the AI chose a tool and its input by itself, then read the result before deciding what to do next.</p>
+<ol class="trail"><li class="step"><span class="num">1</span><div><span class="tool wiki">Wikipedia</span> <span class="input">vector database</span><p class="note">5 results</p></div></li></ol></details>
+</main>
+<footer>Made by the research agent: ask in an issue, the AI picks its own tools, you see every step.</footer>
+</body>
+</html>

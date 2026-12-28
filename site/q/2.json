@@ -1,0 +1,62 @@
+{
+  "question": "How do vector databases work?",
+  "answer": "Vector databases are specialized systems designed to store, manage, and search **embeddings**—mathematical representations of data (like text, images, or audio) in a multi-dimensional vector space [1].\n\nHere is how they work:\n\n*   **Embedding Generation:** Data cannot be stored directly as vectors. First, raw data is processed through an AI model (like a Large Language Model or a CLIP model) to convert it into a vector—a long list of numbers representing the item's semantic meaning. Items with similar meanings are positioned closer to each other in the vector space.\n*   **Indexing:** Because searching through millions of high-dimensional vectors one by one is computationally expensive, vector databases use specialized indexing techniques. These algorithms (such as HNSW or IVF) organize the data structure to allow for **Approximate Nearest Neighbor (ANN)** search. This enables the database to quickly narrow down the most relevant results without needing to scan every single vector.\n*   **Similarity Search:** When a user performs a query, the database converts that query into a vector using the same model as the stored data. It then calculates the \"distance\" between the query vector and the stored vectors using mathematical methods like **cosine similarity**, **dot product**, or **Euclidean distance** [2]. \n*   **Retrieval:** The database returns the items whose vectors are mathematically closest to the query vector. This is often used to provide context for AI models, such as in **Retrieval-Augmented Generation (RAG)**, where the retrieved data helps ground the AI's response in specific, relevant information [2].\n\nUnlike traditional relational databases that search based on exact keyword matches or structured fields, vector databases focus on **semantic similarity**, allowing systems to find \"conceptually\" related information even if the literal words or formats differ.",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Vector database",
+      "url": "https://en.wikipedia.org/wiki/Vector_database"
+    },
+    {
+      "n": 2,
+      "title": "Retrieval-augmented generation",
+      "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "Vector database",
+      "url": "https://en.wikipedia.org/wiki/Vector_database"
+    },
+    {
+      "n": 2,
+      "title": "Milvus (vector database)",
+      "url": "https://en.wikipedia.org/wiki/Milvus_%28vector_database%29"
+    },
+    {
+      "n": 3,
+      "title": "Oracle Database",
+      "url": "https://en.wikipedia.org/wiki/Oracle_Database"
+    },
+    {
+      "n": 4,
+      "title": "ChromaDB",
+      "url": "https://en.wikipedia.org/wiki/ChromaDB"
+    },
+    {
+      "n": 5,
+      "title": "Retrieval-augmented generation",
+      "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "vector database",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 1,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "",
+  "number": 2,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/2",
+  "created": "2026-12-28T03:38:19"
+}
