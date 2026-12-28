@@ -5,6 +5,7 @@ Ask a question by opening an issue. An AI **decides for itself** what to search,
 - 💬 **Ask:** open an issue in this repo (title = your question, body = optional details).
 - 🤖 **Answer:** the agent comments on the issue.
 - 📄 **Report:** every answer gets a page, plus an index of past questions, on GitHub Pages: <https://priyanka-selvam.github.io/research-agent/>
+  The same site is also published to Azure Static Web Apps: <https://jolly-mud-01f0ef810.6.azurestaticapps.net/> (needs the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret; skipped with a warning if it's missing).
 
 Only the repo owner's issues are answered (so strangers can't burn the Gemini quota). Runs entirely on GitHub Actions, free.
 
