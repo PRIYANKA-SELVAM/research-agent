@@ -1,0 +1,118 @@
+{
+  "question": "What are the best beginner AI frameworks?",
+  "answer": "For beginners looking to enter the field of Artificial Intelligence and Machine Learning, the consensus among developers and educational resources is to focus on Python-based frameworks.\n\nThe two primary frameworks recommended for beginners are **PyTorch** and **TensorFlow (with Keras)**.\n\n### Why these frameworks?\n- **PyTorch:** Widely favored in research and academic settings. It is often praised for its \"Pythonic\" nature, which makes it feel more intuitive and easier to debug for those already familiar with Python. Its dynamic computational graph allows users to see and modify code execution in real-time.\n- **TensorFlow (via Keras):** Keras is a high-level API that sits on top of TensorFlow, designed specifically for human beings rather than machines. It is highly recommended for beginners because it simplifies complex tasks, allowing you to build and train models with very few lines of code. It is also the industry standard for production environments [1][2].\n\n### Recommendation for Beginners\nMost practitioners suggest the following path:\n1.  **Start with Keras:** Because it offers the shallowest learning curve, it allows beginners to build functional models quickly, providing immediate satisfaction and a solid conceptual foundation [1].\n2.  **Transition to PyTorch:** Once you have a basic grasp of how neural networks work, learning PyTorch will deepen your understanding of the underlying mechanics of machine learning and is highly valuable for advanced projects or research [2].\n\n**Summary of advice:**\n- **Language:** Stick to **Python**. It has the largest ecosystem, the most tutorials, and the best support for both frameworks [1][2][3].\n- **Focus:** Instead of worrying about which framework is \"best,\" pick one and build a project (e.g., image classification or data prediction) [1][4]. The skills you learn in one are largely transferable to the other.",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Israk-ML-1999/Cats_vs_Dogs_Classification-using-Deep-learning-CNN-",
+      "url": "https://github.com/Israk-ML-1999/Cats_vs_Dogs_Classification-using-Deep-learning-CNN-"
+    },
+    {
+      "n": 2,
+      "title": "Computer-Science-Group/ML-Python-Journey",
+      "url": "https://github.com/Computer-Science-Group/ML-Python-Journey"
+    },
+    {
+      "n": 3,
+      "title": "Karunakar2701/Deep-learning-projects-for-Learning",
+      "url": "https://github.com/Karunakar2701/Deep-learning-projects-for-Learning"
+    },
+    {
+      "n": 4,
+      "title": "ChrisPheraphon/Learning-Stock-Analysis",
+      "url": "https://github.com/ChrisPheraphon/Learning-Stock-Analysis"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "Machine learning",
+      "url": "https://en.wikipedia.org/wiki/Machine_learning"
+    },
+    {
+      "n": 2,
+      "title": "Google",
+      "url": "https://en.wikipedia.org/wiki/Google"
+    },
+    {
+      "n": 3,
+      "title": "Capture the flag (cybersecurity)",
+      "url": "https://en.wikipedia.org/wiki/Capture_the_flag_%28cybersecurity%29"
+    },
+    {
+      "n": 4,
+      "title": "ROLI",
+      "url": "https://en.wikipedia.org/wiki/ROLI"
+    },
+    {
+      "n": 5,
+      "title": "Synthetic media",
+      "url": "https://en.wikipedia.org/wiki/Synthetic_media"
+    },
+    {
+      "n": 6,
+      "title": "Israk-ML-1999/Cats_vs_Dogs_Classification-using-Deep-learning-CNN-",
+      "url": "https://github.com/Israk-ML-1999/Cats_vs_Dogs_Classification-using-Deep-learning-CNN-"
+    },
+    {
+      "n": 7,
+      "title": "RushikeshKakade/Kaggel-Survey-2020",
+      "url": "https://github.com/RushikeshKakade/Kaggel-Survey-2020"
+    },
+    {
+      "n": 8,
+      "title": "hsusulist/lanternl",
+      "url": "https://github.com/hsusulist/lanternl"
+    },
+    {
+      "n": 9,
+      "title": "Karunakar2701/Deep-learning-projects-for-Learning",
+      "url": "https://github.com/Karunakar2701/Deep-learning-projects-for-Learning"
+    },
+    {
+      "n": 10,
+      "title": "ChrisPheraphon/Learning-Stock-Analysis",
+      "url": "https://github.com/ChrisPheraphon/Learning-Stock-Analysis"
+    },
+    {
+      "n": 11,
+      "title": "Computer-Science-Group/ML-Python-Journey",
+      "url": "https://github.com/Computer-Science-Group/ML-Python-Journey"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "best AI frameworks for beginners",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    },
+    {
+      "step": 2,
+      "tool": "hackernews_search",
+      "input": "best AI framework for beginners 2024 python",
+      "note": "no results",
+      "ok": true,
+      "thought": ""
+    },
+    {
+      "step": 3,
+      "tool": "github_search",
+      "input": "deep learning frameworks for beginners python",
+      "note": "6 repositories",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 3,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "detail": "Test issue: which frameworks should a beginner learn first, and why?",
+  "number": 1,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/1",
+  "created": "2026-12-28T00:43:43"
+}
