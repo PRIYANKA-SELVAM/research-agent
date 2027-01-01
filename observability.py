@@ -126,3 +126,9 @@ def write(site, records):
     (site / "obs").mkdir(parents=True, exist_ok=True)
     questions = {r["number"]: r["question"] for r in records}
     (site / "obs" / "index.html").write_text(render(load_runs(site), questions), encoding="utf-8")
+    # Friendly alias: /observability/ redirects to /obs/.
+    (site / "observability").mkdir(parents=True, exist_ok=True)
+    (site / "observability" / "index.html").write_text(
+        '<!doctype html><meta charset="utf-8"><title>Observability</title>'
+        '<meta http-equiv="refresh" content="0; url=../obs/index.html">'
+        '<p>Redirecting to <a href="../obs/index.html">the Observability page</a>.</p>', encoding="utf-8")
