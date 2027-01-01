@@ -23,6 +23,8 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
+import telemetry
+
 OWNER = "PRIYANKA-SELVAM"
 MODEL = "gemini-3.1-flash-lite"
 USER_AGENT = "research-agent/1.0 (+https://github.com/PRIYANKA-SELVAM/research-agent)"
@@ -321,6 +323,7 @@ def gemini_request(api_key, payload, model=MODEL):
     """POST to Gemini with retries on rate limits and server errors. Returns the parsed JSON."""
     body = json.dumps(payload).encode()
     result = None
+    telemetry.annotate(llm__model=model)
     for attempt in range(5):
         request = Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -334,6 +337,7 @@ def gemini_request(api_key, payload, model=MODEL):
             break
         except HTTPError as error:
             if error.code in (429, 500, 503) and attempt < 4:
+                telemetry.annotate(llm__retries=attempt + 1)
                 time.sleep(10 * (attempt + 1))
                 continue
             detail = ""
@@ -345,12 +349,26 @@ def gemini_request(api_key, payload, model=MODEL):
             raise ModelError(f"Gemini returned HTTP {error.code}{detail}".replace(api_key, "***")) from None
         except (HTTPException, OSError):
             if attempt < 4:
+                telemetry.annotate(llm__retries=attempt + 1)
                 time.sleep(3)
                 continue
             raise ModelError("The Gemini request failed or timed out") from None
         except ValueError:
             raise ModelError("Gemini returned an unreadable response") from None
+    record_usage(result)
     return result
+
+
+def record_usage(result):
+    """Token counts come from Gemini's usageMetadata; thinking tokens are billed as output."""
+    try:
+        usage = result.get("usageMetadata") or {}
+        tokens_in = int(usage.get("promptTokenCount", 0))
+        tokens_out = int(usage.get("candidatesTokenCount", 0)) + int(usage.get("thoughtsTokenCount", 0))
+    except (AttributeError, TypeError, ValueError):
+        return
+    telemetry.annotate(llm__input_tokens=tokens_in, llm__output_tokens=tokens_out,
+                       llm__cost_usd=telemetry.estimate_cost(tokens_in, tokens_out))
 
 
 def call_gemini(api_key, contents, *, use_tools=True):
@@ -410,7 +428,8 @@ def run_agent(question, api_key, *, model_call=call_gemini, tools=None, max_step
             status = "time_limit"
             break
         try:
-            reply = model_call(api_key, contents, use_tools=True)
+            with telemetry.span("model_turn", step=step, final=False, **{"llm.model": MODEL}):
+                reply = model_call(api_key, contents, use_tools=True)
         except ModelError as exc:
             status, error = "error", str(exc)
             break
@@ -436,11 +455,14 @@ def run_agent(question, api_key, *, model_call=call_gemini, tools=None, max_step
             elif key in seen_calls:
                 output, entry["note"], entry["ok"] = "You already made this exact call; use the earlier result.", "repeat", False
             else:
-                try:
-                    output, entry["note"] = tools[name](args, sources)
-                except ToolError as exc:
-                    output, entry["note"], entry["ok"] = f"Error: {exc}", str(exc), False
                 seen_calls[key] = True
+                with telemetry.span("tool_call", step=step, **{"tool.name": name, "tool.input_preview": telemetry.preview(entry["input"])}):
+                    try:
+                        output, entry["note"] = tools[name](args, sources)
+                    except ToolError as exc:
+                        output, entry["note"], entry["ok"] = f"Error: {exc}", str(exc), False
+                    telemetry.annotate(tool__ok=entry["ok"], tool__note=telemetry.preview(entry["note"]),
+                                       tool__result_count=telemetry.result_count(entry["note"]))
             sources.capture(output)
             trail.append(entry)
             responses.append({"functionResponse": {"name": name, "response": {
@@ -454,7 +476,8 @@ def run_agent(question, api_key, *, model_call=call_gemini, tools=None, max_step
             "Your research budget is used up. Write the final answer now from what you have "
             "gathered, citing [S#] ids, and say what you could not confirm."}]})
         try:
-            calls, answer = split_parts(model_call(api_key, contents, use_tools=False))
+            with telemetry.span("model_turn", step=step_count(trail) + 1, final=True, **{"llm.model": MODEL}):
+                calls, answer = split_parts(model_call(api_key, contents, use_tools=False))
             if not answer:
                 raise ModelError("The model sent an empty final answer.")
         except ModelError as exc:
@@ -726,7 +749,7 @@ def snippet(text, limit=190):
     return clean(re.sub(r"^\s*[-•]\s*", "", plain, flags=re.M), limit)
 
 
-def index_page(records, has_evals=False):
+def index_page(records, has_evals=False, has_obs=False):
     if records:
         cards = "".join(
             f'<li><a class="qcard" href="q/{r["number"]}.html"><div class="meta">'
@@ -738,9 +761,11 @@ def index_page(records, has_evals=False):
         listing = f'<ul class="questions">{cards}</ul>'
     else:
         listing = '<p class="card empty">No questions yet. Open an issue in the repository and the agent will research it.</p>'
-    evals_link = ('<p class="hero-links"><a href="evals/index.html">📊 Evaluation report</a> · '
-                  '<a href="https://github.com/PRIYANKA-SELVAM/research-agent/blob/main/RESPONSIBLE_AI.md">Responsible AI</a></p>'
-                  if has_evals else "")
+    links = (['<a href="evals/index.html">📊 Evaluation report</a>'] if has_evals else []) \
+        + (['<a href="obs/index.html">📈 Observability</a>'] if has_obs else [])
+    if links:
+        links.append('<a href="https://github.com/PRIYANKA-SELVAM/research-agent/blob/main/RESPONSIBLE_AI.md">Responsible AI</a>')
+    evals_link = f'<p class="hero-links">{" · ".join(links)}</p>' if links else ""
     body = f"""<header class="hero"><div class="hero-inner">
 <p class="eyebrow">Research agent</p>
 <h1>Ask anything, see how it was researched</h1>
@@ -770,7 +795,8 @@ def publish(record, site=SITE):
     number = record["number"]
     (site / "q" / f"{number}.json").write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
     (site / "q" / f"{number}.html").write_text(report_page(record), encoding="utf-8")
-    (site / "index.html").write_text(index_page(load_records(site), (site / "evals" / "index.html").exists()), encoding="utf-8")
+    (site / "index.html").write_text(index_page(load_records(site), (site / "evals" / "index.html").exists(),
+                                                (site / "obs" / "index.html").exists()), encoding="utf-8")
     (site / ".nojekyll").write_text("", encoding="utf-8")
 
 
@@ -779,7 +805,19 @@ def publish(record, site=SITE):
 
 def process_issue(number, author, title, body, repo, api_key, *, out=OUT, site=SITE,
                   model_call=call_gemini, tools=None, now=None):
-    """Handle one issue. Writes out/comment.md (if a reply is due) and, on success, the report page."""
+    """Handle one issue inside an `issue_run` trace, then save the trace summary for the Observability page."""
+    created = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%S")
+    with telemetry.span("issue_run", **{"issue.number": int(number), "llm.model": MODEL,
+                                        "owner_check.rejected": author != OWNER}):
+        status = _process_issue(number, author, title, body, repo, api_key, out=out, site=site,
+                                model_call=model_call, tools=tools, created=created)
+        telemetry.annotate(run__status=status)
+    if status not in ("ignored", "no_key") and telemetry.save_run(site, created):
+        rebuild_index(site)
+    return status
+
+
+def _process_issue(number, author, title, body, repo, api_key, *, out, site, model_call, tools, created):
     if author != OWNER:
         print(f"Ignoring issue #{number}: opened by {author!r}, not the owner.")
         return "ignored"
@@ -796,7 +834,8 @@ def process_issue(number, author, title, body, repo, api_key, *, out=OUT, site=S
     record["detail"] = clean(body, MAX_QUESTION)
     record["number"] = int(number)
     record["issue_url"] = f"https://github.com/{repo}/issues/{int(number)}"
-    record["created"] = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%S")
+    record["created"] = created
+    telemetry.annotate(run__steps=record["steps"])
     publish(record, site)
     owner, _, name = repo.partition("/")
     report_url = f"https://{owner.lower()}.github.io/{name}/q/{int(number)}.html"
@@ -813,7 +852,10 @@ def rebuild_index(site=SITE):
     stylesheet = Path(__file__).with_name("styles.css")
     if stylesheet.exists():
         (site / "styles.css").write_text(stylesheet.read_text(encoding="utf-8"), encoding="utf-8")
-    (site / "index.html").write_text(index_page(load_records(site), (site / "evals" / "index.html").exists()), encoding="utf-8")
+    import observability
+    observability.write(site, load_records(site))
+    (site / "index.html").write_text(index_page(load_records(site), (site / "evals" / "index.html").exists(),
+                                                (site / "obs" / "index.html").exists()), encoding="utf-8")
 
 
 def main():
@@ -823,10 +865,14 @@ def main():
         rebuild_index()
         return
     env = os.environ
-    process_issue(
-        env["ISSUE_NUMBER"], env.get("ISSUE_AUTHOR", ""), env.get("ISSUE_TITLE", ""), env.get("ISSUE_BODY", ""),
-        env.get("GITHUB_REPOSITORY", f"{OWNER}/research-agent"), env.get("GEMINI_API_KEY", "").strip(),
-    )
+    telemetry.init()
+    try:
+        process_issue(
+            env["ISSUE_NUMBER"], env.get("ISSUE_AUTHOR", ""), env.get("ISSUE_TITLE", ""), env.get("ISSUE_BODY", ""),
+            env.get("GITHUB_REPOSITORY", f"{OWNER}/research-agent"), env.get("GEMINI_API_KEY", "").strip(),
+        )
+    finally:
+        telemetry.shutdown()
 
 
 if __name__ == "__main__":

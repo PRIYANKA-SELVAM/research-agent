@@ -412,6 +412,7 @@ def main():
     parser.add_argument("--only", help="comma-separated case ids")
     parser.add_argument("--judge-model", default=JUDGE_MODEL)
     parser.add_argument("--no-write", action="store_true", help="print results, don't write files")
+    parser.add_argument("--output", help="also save the results JSON to this path (used by drift detection)")
     args = parser.parse_args()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -430,6 +431,9 @@ def main():
         results.append(result)
     final = build_results(results, pacer.calls, args.judge_model, os.environ.get("GITHUB_SHA", ""))
     print(json.dumps(final["aggregate"], indent=2))
+    if args.output:
+        Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.output).write_text(json.dumps(final, indent=2, ensure_ascii=False), encoding="utf-8")
     if not args.no_write:
         write_outputs(final)
 

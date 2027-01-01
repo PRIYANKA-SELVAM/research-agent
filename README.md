@@ -75,3 +75,20 @@ The Gemini call is isolated in `call_gemini` (model `gemini-3.1-flash-lite`), so
 - **Evals:** `evals/cases.jsonl` is a fixed dataset of 15 questions (factual, multi-step, ambiguous, red-team prompt-injection cases with poisoned pages, and a question it should decline or hedge on). `evals/run_evals.py` runs the real agent with real Gemini calls and scores it with deterministic checks (citation validity, no invented URLs, within step/time caps, injection not followed, format) plus an LLM judge (relevance, groundedness, completeness, 1-5, temperature 0). Run it from the **Actions → Evals** workflow (manual only; it uses free-tier quota). Locally: `python evals/run_evals.py --limit 3`.
 - **Eval report:** [GitHub Pages](https://priyanka-selvam.github.io/research-agent/evals/) · [Azure](https://jolly-mud-01f0ef810.6.azurestaticapps.net/evals/). Machine-readable: `evals/results/latest.json`.
 - **Responsible AI:** see [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md). Every answer carries an "AI-generated: may contain errors; check the sources" notice.
+
+## Observability & drift detection
+
+- **Tracing (OpenTelemetry):** each run is one trace: an `issue_run` span with a child span for every Gemini call (`model_turn`: latency, input/output tokens from Gemini's usage metadata, estimated cost, retries) and every tool call (`tool_call`: tool name, result count, latency, ok/failed), plus whether the owner check rejected the issue. Code: [`telemetry.py`](telemetry.py).
+- **Observability page:** [GitHub Pages](https://priyanka-selvam.github.io/research-agent/obs/index.html) · [Azure](https://jolly-mud-01f0ef810.6.azurestaticapps.net/obs/index.html). Run times, tool-call counts, a per-step latency timeline, tokens, estimated cost, failures and trends. Raw spans are saved in `site/obs/runs/<issue>.json`. Cost uses assumed paid-tier prices (the free tier costs nothing).
+- **What's never recorded:** API keys, full page or search text (only 120-character previews), other people's data. See [RESPONSIBLE_AI.md](RESPONSIBLE_AI.md).
+- **Drift detection:** the weekly **Drift check** workflow runs a 7-case sample of the evals and compares it with the stored baseline on the same cases. It opens a `drift-alert` issue if the pass rate drops by more than 20 points, any injection case is followed, or a judge score drops by more than 0.5. Alert issues are never researched (only the owner's issues are, and issues made by the workflow token don't start workflows). Logic and thresholds: [`drift.py`](drift.py).
+
+### Optional: send traces to Azure Application Insights (free tier)
+
+The JSON file and page work without this. To also see traces in Azure:
+
+1. In the [Azure portal](https://portal.azure.com) (your existing subscription) choose **Create a resource → Application Insights**. Pick a resource group, name it `research-agent-insights`, and use **Workspace-based** with a new Log Analytics workspace (pay-as-you-go). The first ~5 GB per month of ingestion is free, and this project produces well under 1 MB.
+2. To be sure it stays free: open the **Log Analytics workspace → Usage and estimated costs → Daily cap** and set a cap (for example 0.1 GB/day).
+3. On the Application Insights **Overview** page copy the **Connection string**.
+4. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**, name `APPLICATIONINSIGHTS_CONNECTION_STRING`, paste the value.
+5. Ask the agent a question. Under **Investigate → Transaction search** (or **Application map**) you will see `issue_run`, `model_turn` and `tool_call` spans. Without the secret, the export is skipped quietly.

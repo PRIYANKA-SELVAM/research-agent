@@ -30,6 +30,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Install dependencies
+        env:
+          APPINSIGHTS: ${{ secrets.APPLICATIONINSIGHTS_CONNECTION_STRING }}
+        run: |
+          pip install -r requirements.txt
+          # Optional Azure Application Insights export; skipped quietly when the secret is absent.
+          if [ -n "$APPINSIGHTS" ]; then pip install azure-monitor-opentelemetry-exporter; fi
       - name: Run tests
         run: python -m unittest
       # The agent step never sees the GitHub token. Issue text goes in through env
@@ -38,6 +45,7 @@ jobs:
         id: run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          APPLICATIONINSIGHTS_CONNECTION_STRING: ${{ secrets.APPLICATIONINSIGHTS_CONNECTION_STRING }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
@@ -68,9 +76,12 @@ jobs:
           for attempt in 1 2 3 4 5 6; do
             git push origin "HEAD:refs/heads/${BRANCH}" && exit 0
             git fetch -q origin "${BRANCH}"
-            mkdir -p "$RUNNER_TEMP/mine" && cp site/q/"${ISSUE_NUMBER}".* "$RUNNER_TEMP/mine/"
+            rm -rf "$RUNNER_TEMP/mine" && mkdir -p "$RUNNER_TEMP/mine" "$RUNNER_TEMP/obs"
+            cp site/q/"${ISSUE_NUMBER}".* "$RUNNER_TEMP/mine/"
+            cp site/obs/runs/"${ISSUE_NUMBER}".json "$RUNNER_TEMP/obs/" 2>/dev/null || true
             git reset -q --hard "origin/${BRANCH}"
             cp "$RUNNER_TEMP"/mine/* site/q/
+            mkdir -p site/obs/runs && cp "$RUNNER_TEMP"/obs/* site/obs/runs/ 2>/dev/null || true
             python agent.py --rebuild-index
             git add -- site
             git commit -q -m "Publish report for issue #${ISSUE_NUMBER}"

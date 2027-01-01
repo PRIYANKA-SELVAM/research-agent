@@ -1,0 +1,55 @@
+name: Drift check
+
+# Weekly quality-drift check: a small eval sample (about 35 Gemini calls) compared with the
+# stored baseline in evals/results/latest.json. Opens an alert issue if quality drops.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: drift-check
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Run the sample evals
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::warning::GEMINI_API_KEY is not set; skipping the drift check."; exit 0; fi
+          ids=$(python -c "import drift; print(','.join(drift.SAMPLE))")
+          python evals/run_evals.py --only "$ids" --no-write --output out/drift-run.json
+      - name: Compare with the baseline
+        run: |
+          if [ -f out/drift-run.json ]; then python drift.py out/drift-run.json | tee -a "$GITHUB_STEP_SUMMARY"; fi
+      # The alert is opened with the workflow token. Issues created that way never start
+      # other workflows, and the research workflow only accepts issues from the repo owner.
+      - name: Open an alert issue if quality drifted
+        if: hashFiles('out/drift-report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create drift-alert --color D93F0B --description "Automated quality-drift alert" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label drift-alert --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file out/drift-report.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --label drift-alert \
+              --title "Quality drift detected by the weekly eval sample" --body-file out/drift-report.md
+          fi

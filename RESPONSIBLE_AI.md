@@ -24,6 +24,10 @@ An LLM (Google Gemini, `gemini-3.1-flash-lite`) is given four read-only tools (W
 - **Sent to a third party:** the question and the retrieved page text are sent to the Gemini API. On the Gemini free tier, Google may use submitted content to improve its products, so **do not put private or sensitive information in an issue.**
 - **Stored:** answers, sources and the research trail are published on a public website and in the public repo. The Gemini key is a GitHub Actions secret and is never given to the model or written to output.
 
+## Telemetry
+
+Each run records an OpenTelemetry trace: span names and timings, model name, token counts, estimated cost, retry counts, tool names, result counts, status and whether the owner check rejected the issue, plus 120-character previews of a search query or status note. It does **not** record API keys, full page or search-result text, IP addresses or any personal data; only the owner's issues are processed at all. Traces are saved as JSON in the public repo (`site/obs/runs/`) and shown on the [Observability page](https://priyanka-selvam.github.io/research-agent/obs/index.html); they are kept as long as the git history. If the optional `APPLICATIONINSIGHTS_CONNECTION_STRING` secret is set, the same spans are also sent to the owner's Azure Application Insights, where retention follows that resource's settings (30-90 days by default). A weekly drift check re-runs a small eval sample and opens an issue if quality drops.
+
 ## Known limitations and failure modes
 
 - **Hallucination:** the model can state things the sources don't say, or misread them. Citations show where to check, but a citation does not guarantee the claim is in that source.
@@ -41,7 +45,7 @@ An LLM (Google Gemini, `gemini-3.1-flash-lite`) is given four read-only tools (W
 | **Hallucinated sources** | The model cites ids like `[S3]` of sources the code recorded; unknown ids are dropped and URLs come from the tools, never from the model | `citations_valid` and `no_invented_urls` checks |
 | **Unsupported claims** | Concise answers with citations; the sources are one click away | LLM-judge groundedness score |
 | **Overconfidence** | Prompt asks for uncertainty to be stated; incomplete runs are labelled | Ambiguous and unanswerable eval cases (`hedged`) |
-| **Quota abuse / cost** | Only the owner's issues run (checked in the workflow and in code); step and time caps; one run per issue | Unit tests for the owner check and caps |
+| **Quota abuse / cost** | Only the owner's issues run (checked in the workflow and in code); step and time caps; one run per issue | Unit tests for the owner check and caps; run times and token/cost use on the Observability page |
 | **SSRF through the page reader** | Only public http(s) addresses; private, loopback and metadata addresses are refused, redirects re-checked | Unit tests |
 | **Harmful content** | Model safety behaviour plus the decline instruction path; an owner reads every answer | A harmful-request eval case (`hedged` check and forbidden terms) |
 
