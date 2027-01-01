@@ -1,0 +1,78 @@
+{
+  "question": "What is OpenTelemetry and why is it used for observability?",
+  "answer": "**OpenTelemetry** (OTel) is an open-source observability framework and toolkit designed to standardize the generation, collection, and export of telemetry data—specifically **traces, metrics, and logs** [1]. It is a project under the Cloud Native Computing Foundation (CNCF) created by merging the OpenTracing and OpenCensus projects [1].\n\n### Why is it used for observability?\nOpenTelemetry is widely adopted because it solves the fragmentation of telemetry collection in complex, modern architectures like microservices [2][1]. Its primary benefits include:\n\n*   **Vendor and Tool Agnostic:** It is not a backend storage or visualization tool itself [1]. Instead, it provides a universal standard, allowing you to send telemetry data to a wide variety of backends (such as Prometheus, Jaeger, or commercial platforms) without being locked into a specific vendor [1].\n*   **Standardization:** By using a single set of APIs, language SDKs, and data protocols (OTLP), teams avoid the need to relearn different instrumentation methods for every new tool they adopt [1].\n*   **Simplified Instrumentation:** It provides libraries and automatic instrumentation components that allow developers to collect telemetry data often without requiring significant code changes [1].\n*   **Flexibility and Extensibility:** The framework is designed to be highly extensible, enabling organizations to build custom exporters or receivers to fit specific infrastructure needs [1].\n\nIn essence, OpenTelemetry acts as a unified \"plumbing\" layer that ensures consistent, reliable observability data across an entire software ecosystem [1].",
+  "sources": [
+    {
+      "n": 1,
+      "sid": 6,
+      "title": "What is OpenTelemetry? | OpenTelemetryThe OpenTelemetry Logo",
+      "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+    },
+    {
+      "n": 2,
+      "sid": 1,
+      "title": "Cloud Native Computing Foundation",
+      "url": "https://en.wikipedia.org/wiki/Cloud_Native_Computing_Foundation"
+    }
+  ],
+  "consulted": [
+    {
+      "n": 1,
+      "title": "Cloud Native Computing Foundation",
+      "url": "https://en.wikipedia.org/wiki/Cloud_Native_Computing_Foundation"
+    },
+    {
+      "n": 2,
+      "title": "Grafana",
+      "url": "https://en.wikipedia.org/wiki/Grafana"
+    },
+    {
+      "n": 3,
+      "title": "Observability (software)",
+      "url": "https://en.wikipedia.org/wiki/Observability_%28software%29"
+    },
+    {
+      "n": 4,
+      "title": "Dynatrace",
+      "url": "https://en.wikipedia.org/wiki/Dynatrace"
+    },
+    {
+      "n": 5,
+      "title": "Netdata",
+      "url": "https://en.wikipedia.org/wiki/Netdata"
+    },
+    {
+      "n": 6,
+      "title": "What is OpenTelemetry? | OpenTelemetryThe OpenTelemetry Logo",
+      "url": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+    }
+  ],
+  "trail": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "input": "OpenTelemetry",
+      "note": "5 results",
+      "ok": true,
+      "thought": ""
+    },
+    {
+      "step": 2,
+      "tool": "read_page",
+      "input": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+      "note": "read 4,938 characters",
+      "ok": true,
+      "thought": ""
+    }
+  ],
+  "steps": 2,
+  "status": "answered",
+  "error": "",
+  "fallback": false,
+  "model": "gemini-3.1-flash-lite",
+  "dropped_citations": 0,
+  "detail": "Short overview please.",
+  "number": 12,
+  "issue_url": "https://github.com/PRIYANKA-SELVAM/research-agent/issues/12",
+  "created": "2027-01-01T07:19:56"
+}

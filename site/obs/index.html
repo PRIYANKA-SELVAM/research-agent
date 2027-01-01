@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Observability</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<p class="eyebrow"><a href="../index.html">← Research agent</a></p>
+<h1>Observability</h1>
+<p>Every run is traced with OpenTelemetry: one span per issue, per model call and per tool call. This page is built from those traces.</p>
+</div></header>
+<main><section class="tiles"><div class="tile"><b>1</b><span>traced runs</span></div><div class="tile"><b>2.6s</b><span>median run time (max 2.6s)</span></div><div class="tile"><b>2.0</b><span>tool calls per run</span></div><div class="tile"><b>4,152</b><span>tokens in total</span></div><div class="tile"><b>$0.0015</b><span>estimated cost at paid-tier prices (free tier: $0)</span></div><div class="tile good"><b>0/1</b><span>runs with a failure or partial answer</span></div></section><section class="card"><h2>Trends</h2><div class="trends"><div class="trend"><h3>Run time</h3><div class="trend-bars"><a class="trend-bar" href="../q/12.html" title="#12: 2.6s"><i style="height:100%"></i></a></div><p class="muted">Last 1 runs, oldest on the left. Tallest: 2.6s.</p></div><div class="trend"><h3>Tokens per run</h3><div class="trend-bars"><a class="trend-bar" href="../q/12.html" title="#12: 4,152"><i style="height:100%"></i></a></div><p class="muted">Last 1 runs, oldest on the left. Tallest: 4,152.</p></div><div class="trend"><h3>Tool calls per run</h3><div class="trend-bars"><a class="trend-bar" href="../q/12.html" title="#12: 2"><i style="height:100%"></i></a></div><p class="muted">Last 1 runs, oldest on the left. Tallest: 2.</p></div></div></section><section class="card"><h2>Recent runs</h2><div class="cases"><details class="case pass"><summary>
+<span class="cat">#12</span><span class="q">What is OpenTelemetry and why is it used for observability?</span>
+<span class="verdict ">Answered · 2.6s · 2 tool calls · 4,152 tokens · $0.0015</span></summary>
+<div class="case-body"><div class="timeline"><i class="seg model" style="flex:22.4" title="model turn 1 · 0.6s"></i><i class="seg tool" style="flex:8.1" title="wikipedia_search: OpenTelemetry · 0.2s"></i><i class="seg model" style="flex:13.3" title="model turn 2 · 0.3s"></i><i class="seg tool" style="flex:10.1" title="read_page: https://opentelemetry.io/docs/what-is-opentelemetry/ · 0.3s"></i><i class="seg model" style="flex:46.0" title="model turn 3 · 1.2s"></i></div>
+<p class="muted"><span class="dot model"></span> model turn <span class="dot tool"></span> tool call <span class="dot fail"></span> failed · 1× read_page, 1× wikipedia_search · 0 retries · gemini-3.1-flash-lite</p>
+<h4>Model turns</h4><div class="tablewrap"><table class="cmp"><tr><th>Step</th><th>Latency</th><th>Tokens in</th><th>Tokens out</th><th>Est. cost</th><th>Retries</th></tr><tr><td>1</td><td>0.6s</td><td>630</td><td>17</td><td>$0.0002</td><td></td></tr><tr><td>2</td><td>0.3s</td><td>998</td><td>35</td><td>$0.0003</td><td></td></tr><tr><td>3</td><td>1.2s</td><td>2,146</td><td>326</td><td>$0.0010</td><td></td></tr></table></div>
+<h4>Tool calls</h4><div class="tablewrap"><table class="cmp"><tr><th>Step</th><th>Tool</th><th>Input</th><th>Results</th><th>Latency</th><th>OK</th></tr><tr><td>1</td><td>wikipedia_search</td><td>OpenTelemetry</td><td>5</td><td>0.2s</td><td>✓</td></tr><tr><td>2</td><td>read_page</td><td>https://opentelemetry.io/docs/what-is-opentelemetry/</td><td></td><td>0.3s</td><td>✓</td></tr></table></div>
+<p class="muted"><a href="runs/12.json">Raw trace (JSON spans)</a> · <a href="../q/12.html">Report</a></p></div></details></div></section>
+<section class="card"><h2>What is recorded</h2><ul class="limits">
+<li>Timings, token counts (from Gemini usage metadata), result counts, retries, status, tool names and short previews (120 characters) of the search query or status note.</li>
+<li>Not recorded: API keys, full page or search-result text, or anything from people other than the repo owner. Only the owner's issues are ever processed.</li>
+<li>Cost is an estimate using assumed paid-tier list prices; the free tier is not billed. Figures come from this small personal project, so treat trends as indicative.</li>
+</ul><p class="muted">Raw traces live in <code>site/obs/runs/</code> in the repository and are kept with the git history. See <a href="https://github.com/PRIYANKA-SELVAM/research-agent/blob/main/RESPONSIBLE_AI.md">Responsible AI</a>.</p></section>
+</main>
+<footer>Made by the research agent: ask in an issue, the AI picks its own tools, you see every step.</footer>
+</body>
+</html>

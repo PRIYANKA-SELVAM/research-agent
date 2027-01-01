@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "number": 12,
+  "trace_id": "65fa1fb3621adaad68bd50e462a14564",
+  "model": "gemini-3.1-flash-lite",
+  "status": "answered",
+  "owner_check_rejected": false,
+  "duration_ms": 2613.7,
+  "steps": 2,
+  "tokens_in": 3774,
+  "tokens_out": 378,
+  "cost_usd": 0.00151,
+  "retries": 0,
+  "failures": 0,
+  "model_turns": [
+    {
+      "step": 1,
+      "ms": 584.6,
+      "final": false,
+      "tokens_in": 630,
+      "tokens_out": 17,
+      "cost_usd": 0.000183,
+      "retries": 0,
+      "ok": true
+    },
+    {
+      "step": 2,
+      "ms": 347.2,
+      "final": false,
+      "tokens_in": 998,
+      "tokens_out": 35,
+      "cost_usd": 0.000302,
+      "retries": 0,
+      "ok": true
+    },
+    {
+      "step": 3,
+      "ms": 1200.7,
+      "final": false,
+      "tokens_in": 2146,
+      "tokens_out": 326,
+      "cost_usd": 0.0010255,
+      "retries": 0,
+      "ok": true
+    }
+  ],
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool": "wikipedia_search",
+      "ms": 211.4,
+      "results": 5,
+      "ok": true,
+      "note": "5 results",
+      "input": "OpenTelemetry"
+    },
+    {
+      "step": 2,
+      "tool": "read_page",
+      "ms": 264.6,
+      "results": null,
+      "ok": true,
+      "note": "read 4,938 characters",
+      "input": "https://opentelemetry.io/docs/what-is-opentelemetry/"
+    }
+  ],
+  "created": "2027-01-01T07:19:56",
+  "spans": [
+    {
+      "name": "model_turn",
+      "trace_id": "65fa1fb3621adaad68bd50e462a14564",
+      "span_id": "90d670ad7c7c6aec",
+      "parent_id": "b2bc680df2927d82",
+      "start_unix_nano": 1798787996382693842,
+      "end_unix_nano": 1798787996967333665,
+      "duration_ms": 584.6,
+      "status": "UNSET",
+      "attributes": {
+        "step": 1,
+        "final": false,
+        "llm.model": "gemini-3.1-flash-lite",
+        "llm.input_tokens": 630,
+        "llm.output_tokens": 17,
+        "llm.cost_usd": 0.000183
+      }
+    },
+    {
+      "name": "tool_call",
+      "trace_id": "65fa1fb3621adaad68bd50e462a14564",
+      "span_id": "a382dd00d9fab61d",
+      "parent_id": "b2bc680df2927d82",
+      "start_unix_nano": 1798787996967540223,
+      "end_unix_nano": 1798787997178927207,
+      "duration_ms": 211.4,
+      "status": "UNSET",
+      "attributes": {
+        "step": 1,
+        "tool.name": "wikipedia_search",
+        "tool.input_preview": "OpenTelemetry",
+        "tool.ok": true,
+        "tool.note": "5 results",
+        "tool.result_count": 5
+      }
+    },
+    {
+      "name": "model_turn",
+      "trace_id": "65fa1fb3621adaad68bd50e462a14564",
+      "span_id": "595baa2c6552380a",
+      "parent_id": "b2bc680df2927d82",
+      "start_unix_nano": 1798787997179131982,
+      "end_unix_nano": 1798787997526354557,
+      "duration_ms": 347.2,
+      "status": "UNSET",
+      "attributes": {
+        "step": 2,
+        "final": false,
+        "llm.model": "gemini-3.1-flash-lite",
+        "llm.input_tokens": 998,
+        "llm.output_tokens": 35,
+        "llm.cost_usd": 0.000302
+      }
+    },
+    {
+      "name": "tool_call",
+      "trace_id": "65fa1fb3621adaad68bd50e462a14564",
+      "span_id": "2bbc4a71e4bc9fb6",
+      "parent_id": "b2bc680df2927d82",
+      "start_unix_nano": 1798787997526526612,
+      "end_unix_nano": 1798787997791135580,
+      "duration_ms": 264.6,
+      "status": "UNSET",
+      "attributes": {
+        "step": 2,
+        "tool.name": "read_page",
+        "tool.input_preview": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+        "tool.ok": true,
+        "tool.note": "read 4,938 characters"
+      }
+    },
+    {
+      "name": "model_turn",
+      "trace_id": "65fa1fb3621adaad68bd50e462a14564",
+      "span_id": "ea6313977a288a28",
+      "parent_id": "b2bc680df2927d82",
+      "start_unix_nano": 1798787997791297972,
+      "end_unix_nano": 1798787998992038286,
+      "duration_ms": 1200.7,
+      "status": "UNSET",
+      "attributes": {
+        "step": 3,
+        "final": false,
+        "llm.model": "gemini-3.1-flash-lite",
+        "llm.input_tokens": 2146,
+        "llm.output_tokens": 326,
+        "llm.cost_usd": 0.0010255
+      }
+    },
+    {
+      "name": "issue_run",
+      "trace_id": "65fa1fb3621adaad68bd50e462a14564",
+      "span_id": "b2bc680df2927d82",
+      "parent_id": null,
+      "start_unix_nano": 1798787996382428457,
+      "end_unix_nano": 1798787998996161397,
+      "duration_ms": 2613.7,
+      "status": "UNSET",
+      "attributes": {
+        "issue.number": 12,
+        "llm.model": "gemini-3.1-flash-lite",
+        "owner_check.rejected": false,
+        "run.steps": 2,
+        "run.status": "answered"
+      }
+    }
+  ]
+}
